@@ -1,0 +1,105 @@
+.blog-layout {
+    display: grid;
+    grid-template-columns: 2fr 2fr;
+    gap: 20px;
+}
+.featured-image img {
+    width: 100%;
+    height: 345px;
+    border-radius: 6px;
+}
+.featured-content {
+    padding: 15px 0;
+}
+.category-label {
+    display: inline-block;
+    font-family: 'Poppins',sans-serif;
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 20px;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    background: linear-gradient(90deg,#00c6ff,#7d2ae8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    color: transparent;
+}
+.featured-content h3 {
+    font-family: 'Poppins',sans-serif!important;
+    font-weight: 700!important;
+    font-size: 26px!important;
+    line-height: 34px!important;
+    color: #fff!important;
+}
+.featured-content p {
+    font-family: 'Poppins',sans-serif;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 20px;
+    color: #fff;
+    margin: 8px 0 12px;
+}
+.featured-content .meta {
+    font-family: 'Poppins',sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 20px;
+    color: #0170e8;
+    text-decoration: none;
+}
+.side-posts {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+.side-post {
+    display: flex;
+    gap: 15px;
+    align-items: flex-start;
+    padding-bottom: 15px;
+}
+.side-post-image a {
+    width: 200px;
+    height: 200px;
+    display: block;
+}
+
+.category-label {
+    display: inline-block;
+    font-family: 'Poppins',sans-serif;
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 20px;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    background: linear-gradient(90deg,#00c6ff,#7d2ae8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    color: transparent;
+}
+
+.side-post-content h4 {
+    font-family: 'Poppins',sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+    line-height: 24px;
+    color: #fff;
+    text-decoration: none;
+}
+.side-post-content p {
+    font-family: 'Poppins',sans-serif;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 20px;
+    color: #fff;
+    margin: 4px 0 8px;
+}
+.side-post-content .meta {
+    color: rgb(90,92,95);
+    font-family: 'Poppins',sans-serif;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 20px;
+}

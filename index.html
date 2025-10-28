@@ -1,0 +1,94 @@
+function custom_featured_blog_shortcode($atts) {
+    $atts = shortcode_atts(array(
+        'featured_count' => 1,  // Show 1 featured post
+        'sidebar_count'  => 3,  // Show 3 sidebar posts
+    ), $atts);
+
+    ob_start(); ?>
+
+    <div class="blog-layout">
+        <!-- Featured Post -->
+        <div class="featured-post">
+            <?php
+            $featured = new WP_Query(array(
+                'posts_per_page' => (int) $atts['featured_count'],
+                'ignore_sticky_posts' => 1
+            ));
+            if ($featured->have_posts()):
+                while ($featured->have_posts()): $featured->the_post(); ?>
+                    
+                    <div class="featured-post-item">
+                        <div class="featured-image">
+                            <a href="<?php the_permalink(); ?>">
+                                <?php if (has_post_thumbnail()) { the_post_thumbnail('large'); } ?>
+                            </a>
+                        </div>
+                        <div class="featured-content">
+                            <!-- Category above Title -->
+                            <?php
+                            $category = get_the_category();
+                            if (!empty($category)) {
+                                echo '<div class="category-label"><a href="' . esc_url(get_category_link($category[0]->term_id)) . '">' . esc_html($category[0]->name) . '</a></div>';
+                            }
+                            ?>
+                            <h3><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h3>
+                            <p><?php echo esc_html(wp_trim_words(get_the_excerpt(), 30)); ?></p>
+                            
+                            <!-- Meta: Author Name + Date -->
+                            <div class="meta">
+                                <span class="author"><?php the_author(); ?></span>
+                                <span class="date"><?php echo esc_html(get_the_date()); ?></span>
+                            </div>
+                        </div>
+                    </div>
+
+                <?php endwhile;
+            endif;
+            wp_reset_postdata(); ?>
+        </div>
+
+        <!-- Sidebar Posts -->
+        <div class="side-posts">
+            <?php
+            $sidebar = new WP_Query(array(
+                'posts_per_page' => (int) $atts['sidebar_count'],
+                'offset' => (int) $atts['featured_count'],
+                'ignore_sticky_posts' => 1
+            ));
+            if ($sidebar->have_posts()):
+                while ($sidebar->have_posts()): $sidebar->the_post(); ?>
+                    
+                    <div class="side-post">
+                        <div class="side-post-image">
+                            <a href="<?php the_permalink(); ?>">
+                                <?php if (has_post_thumbnail()) { the_post_thumbnail('large'); } ?>
+                            </a>
+                        </div>
+                        <div class="side-post-content">
+                            <!-- Category above Title -->
+                            <?php
+                            $category = get_the_category();
+                            if (!empty($category)) {
+                                echo '<div class="category-label"><a href="' . esc_url(get_category_link($category[0]->term_id)) . '">' . esc_html($category[0]->name) . '</a></div>';
+                            }
+                            ?>
+                            <h4><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h4>
+                            <p><?php echo esc_html(wp_trim_words(get_the_excerpt(), 25)); ?></p>
+                            
+                            <!-- Meta: Author Name + Date -->
+                            <div class="meta">
+                                <span class="author"><?php the_author(); ?></span>
+                                <span class="date"><?php echo esc_html(get_the_date()); ?></span>
+                            </div>
+                        </div>
+                    </div>
+
+                <?php endwhile;
+            endif;
+            wp_reset_postdata(); ?>
+        </div>
+    </div>
+
+    <?php return ob_get_clean();
+}
+add_shortcode('custom_featured_blog', 'custom_featured_blog_shortcode');
